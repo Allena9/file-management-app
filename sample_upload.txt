@@ -1,0 +1,16 @@
+FileVault - Sample Upload File
+================================
+
+This is a sample text file used to demonstrate the FileVault
+file upload and storage application built with Django.
+
+Project: CSE 310 - File Management App
+Framework: Django (Python)
+Database: SQLite
+
+Features:
+- Upload files with a title and description
+- View uploaded files in a table
+- Download files by clicking the title
+- Delete files with confirmation
+- Input validation (title length, file size limit)

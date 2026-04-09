@@ -1,0 +1,15 @@
+{% extends 'files/base.html' %}
+
+{% block title %}Delete {{ uploaded_file.title }}{% endblock %}
+
+{% block content %}
+<section class="delete-section">
+    <h2>Confirm Deletion</h2>
+    <p>Are you sure you want to delete <strong>{{ uploaded_file.title }}</strong> ({{ uploaded_file.file_size_display }})?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'file_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</section>
+{% endblock %}

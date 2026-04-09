@@ -1,0 +1,56 @@
+{% extends 'files/base.html' %}
+
+{% block content %}
+<section class="upload-section">
+    <h2>Upload a File</h2>
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+            <ul class="error-list">
+                {% for error in field.errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+</section>
+
+<section class="file-list-section">
+    <h2>Uploaded Files ({{ files|length }})</h2>
+    {% if files %}
+    <table class="file-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Size</th>
+                <th>Uploaded</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for file in files %}
+            <tr>
+                <td><a href="{{ file.file.url }}">{{ file.title }}</a></td>
+                <td>{{ file.description|default:"—" }}</td>
+                <td>{{ file.file_size_display }}</td>
+                <td>{{ file.uploaded_at|date:"M d, Y H:i" }}</td>
+                <td>
+                    <a href="{% url 'file_delete' file.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">No files uploaded yet. Use the form above to get started.</p>
+    {% endif %}
+</section>
+{% endblock %}
